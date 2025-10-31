@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a; /* Fundo escuro por padrão */
+  --foreground: #ededed;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans); /* Usará a variável --font-sans do layout */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* font-family já vem do layout.js */
+  /* REMOVIDO: Transição de cor de fundo, pois as seções agora controlam o fundo. */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* A classe "Glassmorphism" ou "Frosted Glass" 
+  que será usada nos componentes React.
+*/
+.glass-card {
+  /* Fundo escuro semi-transparente */
+  background-color: rgba(17, 24, 39, 0.4); 
+  /* O efeito "fosco" mágico */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  /* Borda sutil */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* Arredondamento */
+  border-radius: 1rem; /* 16px */
+  /* Sombra suave */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
